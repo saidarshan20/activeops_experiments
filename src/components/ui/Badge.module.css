@@ -1,0 +1,46 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-dm-sans);
+  font-size: 12px;
+  font-weight: var(--fw-medium);
+  padding: 3px 10px;
+  border-radius: var(--radius-badge);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ── Status variants ── */
+.default    { background: var(--surface-overlay); color: var(--color-ash-text); border-color: var(--color-gunmetal); }
+.active     { background: var(--color-success-dim); color: var(--color-success); border-color: rgba(34,197,94,0.25); }
+.bench      { background: var(--color-warning-dim); color: var(--color-warning); border-color: rgba(245,158,11,0.25); }
+.exited     { background: var(--surface-overlay); color: var(--color-slate-text); border-color: var(--color-gunmetal); }
+.pending    { background: var(--color-warning-dim); color: var(--color-warning); border-color: rgba(245,158,11,0.25); }
+.approved   { background: var(--color-success-dim); color: var(--color-success); border-color: rgba(34,197,94,0.25); }
+.rejected   { background: var(--color-danger-dim); color: var(--color-danger); border-color: rgba(239,68,68,0.25); }
+.open       { background: var(--color-info-dim); color: var(--color-info); border-color: rgba(59,130,246,0.25); }
+.filled     { background: var(--color-success-dim); color: var(--color-success); border-color: rgba(34,197,94,0.25); }
+.completed  { background: var(--color-success-dim); color: var(--color-success); border-color: rgba(34,197,94,0.25); }
+.cancelled  { background: var(--surface-overlay); color: var(--color-slate-text); border-color: var(--color-gunmetal); }
+.in_progress { background: var(--color-interactive-glow-dim); color: var(--color-interactive-glow); border-color: rgba(107,98,242,0.3); }
+.submitted  { background: var(--color-info-dim); color: var(--color-info); border-color: rgba(59,130,246,0.25); }
+.screening  { background: var(--color-warning-dim); color: var(--color-warning); border-color: rgba(245,158,11,0.25); }
+.interview  { background: var(--color-interactive-glow-dim); color: var(--color-interactive-glow); border-color: rgba(107,98,242,0.3); }
+.offered    { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.25); }
+.joined     { background: var(--color-success-dim); color: var(--color-success); border-color: rgba(34,197,94,0.25); }
+.withdrawn  { background: var(--surface-overlay); color: var(--color-slate-text); border-color: var(--color-gunmetal); }
+.valid      { background: var(--color-success-dim); color: var(--color-success); border-color: rgba(34,197,94,0.25); }
+.expired    { background: var(--color-danger-dim); color: var(--color-danger); border-color: rgba(239,68,68,0.25); }
+.high       { background: var(--color-danger-dim); color: var(--color-danger); border-color: rgba(239,68,68,0.25); }
+.medium     { background: var(--color-warning-dim); color: var(--color-warning); border-color: rgba(245,158,11,0.25); }
+.low        { background: var(--color-success-dim); color: var(--color-success); border-color: rgba(34,197,94,0.25); }

@@ -1,0 +1,197 @@
+/* =============================================================
+   ACTIVEOPS — DESIGN TOKENS
+   Default: dark ("Dimension Deep Space" system)
+   Light theme: overridden via [data-theme="light"] on <html>
+   ============================================================= */
+
+/* ── Set initial theme before paint (prevents flash) ── */
+html { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+
+:root {
+  /* ── Brand / Accent (constant across themes) ── */
+  --color-interactive-glow: #6b62f2;
+  --color-interactive-glow-dim: rgba(107, 98, 242, 0.15);
+  --color-interactive-glow-mid: rgba(107, 98, 242, 0.4);
+
+  /* Status colors (constant) */
+  --color-success: #22c55e;
+  --color-success-dim: rgba(34, 197, 94, 0.15);
+  --color-warning: #f59e0b;
+  --color-warning-dim: rgba(245, 158, 11, 0.15);
+  --color-danger: #ef4444;
+  --color-danger-dim: rgba(239, 68, 68, 0.15);
+  --color-info: #3b82f6;
+  --color-info-dim: rgba(59, 130, 246, 0.15);
+
+  /* ── Gradients ── */
+  --gradient-aura: linear-gradient(135deg, rgb(72, 103, 175) 0%, rgb(156, 175, 184) 50%, rgb(196, 149, 119) 100%);
+
+  /* ── DARK THEME SEMANTIC TOKENS (default) ── */
+  --bg-page:              #0a0a0a;
+  --bg-sidebar:           rgba(255, 255, 255, 0.02);
+  --bg-topbar:            rgba(10, 10, 10, 0.85);
+  --bg-card:              rgba(212, 212, 212, 0.06);
+  --bg-card-hover:        rgba(212, 212, 212, 0.10);
+  --bg-input:             rgba(255, 255, 255, 0.04);
+  --bg-input-focus:       rgba(107, 98, 242, 0.08);
+  --bg-overlay:           rgba(212, 212, 212, 0.06);
+  --bg-overlay-hover:     rgba(212, 212, 212, 0.10);
+  --bg-modal-backdrop:    rgba(0, 0, 0, 0.65);
+  --bg-modal:             #161616;
+  --bg-dropdown:          #161616;
+  --bg-skeleton:          #282828;
+  --bg-skeleton-shine:    rgba(255, 255, 255, 0.04);
+
+  --text-primary:         #e5e5e5;
+  --text-secondary:       #b2b2b2;
+  --text-muted:           #686868;
+  --text-heading:         #ffffff;
+  --text-placeholder:     #686868;
+  --text-inverse:         #0a0a0a;   /* text on white pill buttons */
+
+  --border-subtle:        rgba(255, 255, 255, 0.06);
+  --border-element:       #282828;
+  --border-input:         #282828;
+  --border-input-focus:   #6b62f2;
+  --border-sidebar:       rgba(255, 255, 255, 0.05);
+
+  --shadow-card:          none;
+  --shadow-modal:         0 24px 64px rgba(0, 0, 0, 0.7);
+  --shadow-dropdown:      0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-glow:          0 0 24px rgba(107, 98, 242, 0.3);
+
+  --sidebar-active-bg:    rgba(107, 98, 242, 0.15);
+  --sidebar-item-color:   #686868;
+  --sidebar-active-color: #ffffff;
+
+  /* ── Typography — Families ── */
+  --font-geist: 'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-dm-sans: 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ── Typography — Scale ── */
+  --text-xs:          12px;
+  --text-caption:     14px;
+  --text-body:        16px;
+  --text-subheading:  18px;
+  --text-heading-sm:  24px;
+  --text-heading:     32px;
+  --text-heading-lg:  36px;
+  --text-display:     48px;
+
+  /* ── Typography — Line Heights ── */
+  --leading-tight:   1.1;
+  --leading-snug:    1.25;
+  --leading-normal:  1.5;
+  --leading-heading: 1.14;
+
+  /* ── Typography — Letter Spacing ── */
+  --tracking-tight:   -0.672px;
+  --tracking-body:     0.4px;
+  --tracking-caption:  0.35px;
+
+  /* ── Font Weights ── */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* ── Spacing (4px base unit) ── */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-7: 28px; --sp-8: 32px;
+  --sp-10: 40px; --sp-11: 44px; --sp-12: 48px; --sp-14: 56px; --sp-16: 64px;
+
+  /* ── Border Radius ── */
+  --radius-sm:     4px;
+  --radius-md:     10px;
+  --radius-lg:     19px;
+  --radius-xl:     24px;
+  --radius-2xl:    40px;
+  --radius-full:   9999px;
+  --radius-button: 9999px;
+  --radius-card:   16px;
+  --radius-input:  10px;
+  --radius-badge:  9999px;
+  --radius-modal:  20px;
+
+  /* ── Layout ── */
+  --sidebar-width:           240px;
+  --sidebar-collapsed-width: 60px;
+  --topbar-height:           60px;
+  --content-padding-x:       32px;
+  --content-padding-y:       28px;
+
+  /* ── Transitions ── */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 280ms ease;
+
+  /* Legacy aliases (keep for backward compat) */
+  --color-midnight-base:  var(--bg-page);
+  --color-storm-gray:     #161616;
+  --color-gunmetal:       var(--border-element);
+  --color-slate-text:     var(--text-muted);
+  --color-ash-text:       var(--text-secondary);
+  --color-ghost-white:    var(--text-primary);
+  --color-canvas-white:   #ffffff;
+  --surface-base:         var(--bg-page);
+  --surface-card:         var(--bg-card);
+  --surface-overlay:      var(--bg-overlay);
+  --surface-overlay-hover:var(--bg-overlay-hover);
+  --surface-input:        var(--bg-input);
+  --surface-input-focus:  var(--bg-input-focus);
+}
+
+/* =================================================================
+   LIGHT THEME OVERRIDES
+   ================================================================= */
+[data-theme="light"] {
+  --bg-page:              #f4f4f5;
+  --bg-sidebar:           #ffffff;
+  --bg-topbar:            rgba(255, 255, 255, 0.92);
+  --bg-card:              #ffffff;
+  --bg-card-hover:        #f9f9f9;
+  --bg-input:             #f9f9f9;
+  --bg-input-focus:       rgba(107, 98, 242, 0.06);
+  --bg-overlay:           rgba(0, 0, 0, 0.03);
+  --bg-overlay-hover:     rgba(0, 0, 0, 0.06);
+  --bg-modal-backdrop:    rgba(0, 0, 0, 0.15);
+  --bg-modal:             #ffffff;
+  --bg-dropdown:          #ffffff;
+  --bg-skeleton:          #e5e5e5;
+  --bg-skeleton-shine:    rgba(255, 255, 255, 0.8);
+
+  --text-primary:         #1a1a1a;
+  --text-secondary:       #555555;
+  --text-muted:           #888888;
+  --text-heading:         #0a0a0a;
+  --text-placeholder:     #aaaaaa;
+  --text-inverse:         #ffffff;
+
+  --border-subtle:        rgba(0, 0, 0, 0.07);
+  --border-element:       #e2e2e2;
+  --border-input:         #d4d4d4;
+  --border-input-focus:   #6b62f2;
+  --border-sidebar:       rgba(0, 0, 0, 0.07);
+
+  --shadow-card:          0 1px 4px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-modal:         0 16px 48px rgba(0, 0, 0, 0.18);
+  --shadow-dropdown:      0 8px 32px rgba(0, 0, 0, 0.14);
+  --shadow-glow:          0 0 20px rgba(107, 98, 242, 0.2);
+
+  --sidebar-active-bg:    rgba(107, 98, 242, 0.10);
+  --sidebar-item-color:   #666666;
+  --sidebar-active-color: #4a43cc;
+
+  /* Legacy aliases */
+  --color-midnight-base:  var(--bg-page);
+  --color-gunmetal:       var(--border-element);
+  --color-slate-text:     var(--text-muted);
+  --color-ash-text:       var(--text-secondary);
+  --color-ghost-white:    var(--text-primary);
+  --surface-card:         var(--bg-card);
+  --surface-overlay:      var(--bg-overlay);
+  --surface-overlay-hover:var(--bg-overlay-hover);
+  --surface-input:        var(--bg-input);
+  --surface-input-focus:  var(--bg-input-focus);
+}

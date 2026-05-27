@@ -1,0 +1,222 @@
+.sidebar {
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-sidebar);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  transition: width var(--transition-slow);
+  overflow: visible;
+}
+
+/* Glow top accent */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(107, 98, 242, 0.5), transparent);
+  pointer-events: none;
+}
+
+.collapsed { width: var(--sidebar-collapsed-width); }
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-4);
+  border-bottom: 1px solid var(--border-sidebar);
+  min-height: var(--topbar-height);
+  overflow: hidden;
+}
+
+.logoMark {
+  width: 30px;
+  height: 30px;
+  background: var(--text-primary);
+  color: var(--bg-page);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-geist);
+  font-size: 15px;
+  font-weight: var(--fw-bold);
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-family: var(--font-geist);
+  font-size: var(--text-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-heading);
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+
+/* ── Nav ── */
+.nav {
+  flex: 1;
+  padding: var(--sp-3) var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  color: var(--color-slate-text);
+  text-decoration: none;
+  font-size: var(--text-caption);
+  font-family: var(--font-dm-sans);
+  font-weight: var(--fw-medium);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.navItem:hover {
+  background: var(--surface-overlay-hover);
+  color: var(--color-ghost-white);
+}
+
+.navItemActive {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-active-color) !important;
+}
+
+/* Active left indicator */
+.navItemActive::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+  background: var(--color-interactive-glow);
+  border-radius: 0 2px 2px 0;
+}
+
+.navIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 18px;
+}
+
+.navLabel { overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Bottom section ── */
+.bottom {
+  padding: var(--sp-3) var(--sp-2);
+  border-top: 1px solid var(--border-sidebar);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  overflow: hidden;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-interactive-glow-dim);
+  border: 1px solid rgba(107, 98, 242, 0.3);
+  color: var(--color-interactive-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-geist);
+  font-size: 13px;
+  font-weight: var(--fw-semibold);
+  flex-shrink: 0;
+  cursor: default;
+}
+
+.userRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 13px;
+  font-weight: var(--fw-medium);
+  color: var(--color-ghost-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userRole {
+  font-size: 11px;
+  color: var(--color-slate-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logoutBtn {
+  background: none;
+  border: none;
+  color: var(--color-slate-text);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+.logoutBtn:hover {
+  background: var(--color-danger-dim);
+  color: var(--color-danger);
+}
+
+/* ── Collapse toggle ── */
+.collapseBtn {
+  position: absolute;
+  right: -14px;
+  top: calc(var(--topbar-height) + 16px);
+  width: 28px;
+  height: 28px;
+  background: var(--color-interactive-glow);
+  border: 2px solid var(--bg-page);
+  box-shadow: var(--shadow-glow);
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  z-index: 200;
+}
+.collapseBtn:hover {
+  background: var(--color-canvas-white);
+  color: var(--color-interactive-glow);
+}

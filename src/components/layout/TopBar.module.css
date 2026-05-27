@@ -1,0 +1,257 @@
+.topbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: var(--topbar-height);
+  background: var(--bg-topbar);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: 0 var(--sp-6);
+  z-index: 90;
+  transition: left var(--transition-slow);
+}
+
+/* ── Search ── */
+.searchWrap {
+  flex: 1;
+  max-width: 440px;
+  position: relative;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-slate-text);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  background: var(--surface-input);
+  border: 1px solid var(--color-gunmetal);
+  border-radius: var(--radius-full);
+  padding: 8px 14px 8px 36px;
+  color: var(--color-ghost-white);
+  font-size: var(--text-caption);
+  font-family: var(--font-dm-sans);
+  outline: none;
+  transition: border-color var(--transition-base), background var(--transition-base);
+}
+.searchInput::placeholder { color: var(--color-slate-text); }
+.searchInput:focus {
+  border-color: var(--color-interactive-glow);
+  background: var(--surface-input-focus);
+}
+
+/* ── Right section ── */
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-left: auto;
+}
+
+/* ── Icon buttons ── */
+.iconBtn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-ash-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+.iconBtn:hover {
+  background: var(--surface-overlay-hover);
+  color: var(--color-ghost-white);
+  border-color: var(--color-gunmetal);
+}
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  background: var(--color-interactive-glow);
+  color: #fff;
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  line-height: 1;
+}
+
+/* ── Role switcher ── */
+.roleBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  background: var(--color-interactive-glow-dim);
+  border: 1px solid rgba(107, 98, 242, 0.3);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  color: var(--color-ghost-white);
+  font-size: 12px;
+  font-family: var(--font-dm-sans);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+.roleBtn:hover { background: rgba(107, 98, 242, 0.2); }
+.roleBtn strong { color: var(--color-interactive-glow); }
+
+/* ── Profile button ── */
+.profileBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  padding: 4px 10px 4px 4px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.profileBtn:hover {
+  background: var(--surface-overlay-hover);
+  border-color: var(--color-gunmetal);
+}
+
+.avatarSmall {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-interactive-glow-dim);
+  border: 1px solid rgba(107, 98, 242, 0.3);
+  color: var(--color-interactive-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-geist);
+  font-size: 12px;
+  font-weight: var(--fw-semibold);
+  flex-shrink: 0;
+}
+
+.profileMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.profileName {
+  font-size: 13px;
+  font-weight: var(--fw-medium);
+  color: var(--color-ghost-white);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.profileRole {
+  font-size: 11px;
+  color: var(--color-slate-text);
+  white-space: nowrap;
+}
+
+.chevron { color: var(--color-slate-text); }
+
+/* ── Dropdown menus ── */
+.dropdown { position: relative; }
+
+.dropMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--bg-dropdown);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--sp-1);
+  min-width: 160px;
+  z-index: 200;
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.profileMenu { min-width: 180px; }
+
+.dropItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--color-ash-text);
+  font-size: var(--text-caption);
+  font-family: var(--font-dm-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+.dropItem:hover {
+  background: var(--surface-overlay-hover);
+  color: var(--color-ghost-white);
+}
+
+.dropItemActive { background: var(--color-interactive-glow-dim) !important; color: var(--color-interactive-glow) !important; }
+
+.dropItemDanger { color: var(--color-danger) !important; }
+.dropItemDanger:hover { background: var(--color-danger-dim) !important; }
+
+.dropDivider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 4px 0;
+}
+
+/* ── Notification drop ── */
+.notifDrop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  background: var(--bg-dropdown);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  z-index: 200;
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.notifHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-caption);
+  font-weight: var(--fw-medium);
+  color: var(--color-ghost-white);
+}
+
+.notifClear {
+  background: none;
+  border: none;
+  color: var(--color-slate-text);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--font-dm-sans);
+}
+.notifClear:hover { color: var(--color-ash-text); }
